@@ -164,7 +164,7 @@ class TestV11(unittest.TestCase):
         self.assertIn("未命中", run("trigger-test", "今天天气怎么样").stdout)
         self.assertEqual(run("uninstall", "demo-skill").returncode, 1)  # 无 --yes 拒绝
         self.assertIn("已卸载", run("uninstall", "demo-skill", "--yes").stdout)
-        self.assertIn("1.2.0", run("version").stdout)
+        self.assertIn("1.3.0", run("version").stdout)
         r = run("validate", str(d), "--json")
         self.assertTrue(json.loads(r.stdout)["ok"])
 
