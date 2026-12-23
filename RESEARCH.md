@@ -60,3 +60,14 @@ MIT/Apache-2.0，本软件未复制其技能文本，仅借鉴机制与规范约
 - ai-agent-skills / Skild（包管理器）：shelves 分类、sync 多平台
   → 本轮不做多平台同步（避免擅自改用户其他工具目录），路线再议。
 不学：付费上架、广告、账号绑定、云端强制同步、遥测。
+
+## v1.3.0 追加调研（2026-12-23 B组：工程技能包/流水线/质量检查，browser.search 网络+GitHub 公开资料）
+只学思路、模板文字全部自写并署名灵感来源，未复制任何技能原文（两项目均为 MIT，仍不取原文）。
+| 软件 | 抽什么优点 → 实现了什么 |
+|---|---|
+| mattpocock/skills（MIT） | 小而可组合的工程技能治四大失败模式：需求不对齐→grill 拷问对齐、代码不工作→tdd 红绿重构+diagnose 诊断循环（复现→缩小→假设→验证→回归）、代码变泥球→架构/审查、user-invoked 与 model-invoked 区分、description 即触发条件 → 自写 req-grill/tdd-loop/diagnose-loop/review-two-axis/retro-notes 等模板，description 写何时用+触发词。没做：插件市场分发、setup 配置流程、issue tracker 联动 |
+| obra/superpowers（MIT） | 流程纪律技能链：brainstorm→plan（小步任务）→TDD→code review→verification-before-completion，技能按阶段自动串联、产出物（设计文档/计划）传递、没验证不许宣称完成 → 组合流水线 feature/bugfix/quick 三条、阶段产出物注入、verify-done 模板。没做：SessionStart hook 强制注入、多 harness 插件安装、subagent 调度（本软件只生成/串联提示，接执行器才真跑） |
+落地：skillcore/packs.py（ENGINEERING_TEMPLATES 8 条/PIPELINES/run_pipeline/quality_check）+ CLI/GUI。
+质量检查对应两家共同点「description 即触发条件、步骤可执行」：触发词/描述/步骤/产出/验收 8 项评分。
+诚实短板：流水线无内置大模型（无执行器时只是提示包）；质量分启发式非真实路由评测；
+模板是通用工程流程，不含各语言/框架专项技能。

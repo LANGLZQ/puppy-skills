@@ -1,4 +1,10 @@
 # 更新记录
+## v1.3.0（2026-12-23 B组：工程技能包/流水线/质量检查）
+- 新增独立模块 skillcore/packs.py：内置 8 个自写中文工程技能模板（req-grill 需求拷问/spec-write 规格/plan-slices 计划拆解/tdd-loop/diagnose-loop 诊断/review-two-axis 双轴审查/verify-done 完成验证/retro-notes 复盘），每条含触发词、步骤/产出物/验收，末尾署名灵感来源（mattpocock/skills、superpowers，只学思路不抄原文）。
+- 技能组合流水线：feature-flow（拷问→规格→计划→TDD→审查→验证→复盘）/bugfix-flow/quick-flow，按阶段串联、上一阶段产出物自动注入下一阶段提示；run_pipeline 可接执行器自动串（失败即停），无执行器时生成提示包并诚实标「待执行」。
+- 技能质量检查：触发词/描述何时用/步骤完整性/产出物/验收等 8 项规则评分（0-100 分级+待改进清单），全库报告最差在前；工程包模板自检满分。
+- CLI：pack list/install、pipeline list/show（--topic/--out）、quality [name]（--json）；GUI 新增工程包/流水线/质量检查组。
+- 无广告无账号；质量分是启发式规则，不等于真实模型路由效果。
 ## v1.2.0（2026-12-22 晚上轮）
 - 安全审计 audit：全库只读静态预检（绝不执行被扫代码）——curl|sh 管道执行、
   凭据/Cookie 路径、破坏性命令、eval/exec/shell=True、chmod 777、密钥环境

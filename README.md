@@ -1,4 +1,4 @@
-# 小狗技能库 puppy-skills v1.2.0
+# 小狗技能库 puppy-skills v1.3.0
 
 管理你的 AI 技能（Agent Skills）：新建/编辑/分类/标签/全文搜索/收藏/使用统计，
 导入导出兼容标准 `SKILL.md` 格式（技能即文件夹），可直接给 Claude Code、Codex、
@@ -68,3 +68,18 @@ python puppy_skills.py eval evals.json  # 路由评测 [{"text":"…","expect":"
 无语义搜索与真实模型路由评测（触发词/评测只是关键词打分）、安全审计是静态预检
 不是安全证明、token 成本为启发式估算、frontmatter 只解析顶层 key: value
 （嵌套 metadata 不完整解析）、GUI 仅 Xvfb 冒烟未真机验证。路线见 CHANGELOG。
+
+## 工程技能包 / 流水线 / 质量检查（v1.3）
+```bash
+python puppy_skills.py pack list                 # 8 个自写中文工程技能（需求拷问/规格/计划/TDD/诊断/双轴审查/验证/复盘）
+python puppy_skills.py pack install              # 装进技能库（已装跳过，--overwrite 覆盖）
+python puppy_skills.py pipeline list             # feature-flow / bugfix-flow / quick-flow
+python puppy_skills.py pipeline show feature-flow --topic "加导出功能" --out flow.md
+python puppy_skills.py quality                   # 全库质量评分（最差在前）
+python puppy_skills.py quality req-grill         # 单个技能评分与待改进项
+```
+流水线按阶段串联技能、产出物传递：拷问→规格→计划→TDD→审查→验证→复盘，
+生成提示包逐段交给任意 AI 执行；代码里 `run_pipeline(lib, name, topic, executor=...)`
+可接真模型自动串。模板文字全部自写，灵感来源署名在每条模板末尾
+（mattpocock/skills、obra/superpowers 的流程思路）。GUI 底部有对应按钮组。
+质量分是启发式规则（触发词/描述/步骤/产出/验收），不等于真实模型路由效果。
