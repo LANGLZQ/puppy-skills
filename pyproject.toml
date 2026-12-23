@@ -1,6 +1,6 @@
 [project]
 name = "puppy-skills"
-version = "1.0.0"
+version = "1.2.0"
 description = "小狗技能库：Agent Skills 管理、搜索、导入导出（无广告）"
 requires-python = ">=3.9"
 dependencies = []

@@ -15,3 +15,48 @@ MCP 注册表/市场盘点、prompts.chat 与提示词管理工具横评）。
   （本地存储、JSON 导入导出）：私有本地优先、版本记录 → 数据全本机、
   编辑历史快照、收藏与使用统计。
 不学：付费上架、广告、账号绑定、云端强制同步。
+
+## v1.1.0 追加调研（2026-12-22，网络+GitHub，逐家列）
+只学优点与格式思路，模板全部自写不抄他人技能内容；出处保留如下，许可证：所查仓库多为
+MIT/Apache-2.0，本软件未复制其技能文本，仅借鉴机制与规范约束。
+- mattpocock/skills（GitHub，MIT）：小而可组合的工程技能、user-invoked 与 model-invoked
+  区分、description 即触发条件、按 engineering/productivity 分组 → 落地：模板按分类分组、
+  每个模板 description 写清何时用并配 triggers。没做：插件市场分发、setup 配置流程。
+- obra/superpowers（GitHub，MIT）：可组合技能框架、技能自动触发、流程纪律
+  （先设计/计划/测试再实现）→ 落地：新增 test-first 等流程型自写模板、触发词测试验证命中。
+  没做：SessionStart hook 强制注入、多 harness 插件安装。
+- Agent Skills 规范 agentskills.io（开放标准）：name 1-64 小写连字符且须与文件夹同名、
+  description 1-1024 写做什么+何时用、compatibility ≤500、正文建议 ≤500 行、
+  scripts/references/assets 目录约定、渐进式披露 → 落地：validate 校验规则逐条对应。
+  没做：allowed-tools 的实际权限执行（仅识别字段不警告）。
+- anthropics/skills（GitHub，示例多 Apache-2.0）：官方示例库、template 模板、按
+  创意/开发/企业/文档分类 → 落地：内置模板库 templates/template-install 与分类扩充。
+  没做：复制其文档技能（docx/pdf 等）内容、plugin marketplace 上架。
+- vercel-labs/skills + skills.sh（GitHub，MIT）：npx skills add/list/remove/update/init、
+  skills-lock.json 记录版本与哈希、本地路径安装 → 落地：install/installed/uninstall/
+  rollback 与 installed.json 版本记录、install --check 升级提示。
+  没做：在线目录搜索、遥测、多 agent 目标目录自动分发、哈希锁文件校验。
+- addyosmani/agent-skills（GitHub，MIT）：结构校验（frontmatter/命名/章节）+
+  触发路由评测（正例应命中、负例不应误命中、描述碰撞检查）→ 落地：validate 分级清单 +
+  trigger-test 话术命中打分。没做：行为级 eval（需真模型）、描述碰撞自动检测。
+不学：付费上架、广告、账号绑定、云端强制同步、遥测。
+
+## v1.2.0 追加调研（2026-12-22 晚上轮：审计/碰撞/评测，网络+GitHub 逐家列）
+只学机制、代码自写，不抄技能内容；出处如下。
+- skills.sh / vercel-labs/skills（MIT）：目录+CLI、每技能三方自动安全审计
+  （Gen/Socket/Snyk）、check/update/remove → 本地 audit 静态预检分级。
+  没做：在线目录、第三方审计服务、遥测。
+- skill-gate 扫描报告（ClawdBytes 2026-12-21）：装满技能每轮多耗约 14600
+  tokens、触发碰撞成对出现（30 对共享触发词）→ 上下文成本估算 +
+  collisions 碰撞检测。没做：真实分词器精确计数（启发式估算并标注）。
+- agent-skill-audit-lite（MIT，dev.to）：只读不执行、查 curl|sh、eval/exec、
+  未固定 npx、凭据路径、.pyc 字节码 → audit 规则集逐类对应自写。
+  没做：付费人工审计、沙箱动态分析。
+- mchittineni/cloud-platform-skills（GitHub）：每技能 ≥3 should-trigger +
+  ≥2 should-not-trigger 评测门 CI、8 点合规检查 → eval 用例格式与通过率。
+  没做：模型打分评测、CI 集成（本地命令可自行接 CI）。
+- Agensi 技能安全检查器：零宽字符、长 base64、提示注入短语、脚本大小
+  → 零宽/长 base64 规则。没做：上架审核、付费市场。
+- ai-agent-skills / Skild（包管理器）：shelves 分类、sync 多平台
+  → 本轮不做多平台同步（避免擅自改用户其他工具目录），路线再议。
+不学：付费上架、广告、账号绑定、云端强制同步、遥测。
