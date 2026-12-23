@@ -5,7 +5,7 @@ from .core import SkillLibrary, Skill, CATEGORIES, BUILTIN_TEMPLATES, validate_p
 
 def run_gui(lib=None, smoke=False):
     lib = lib or SkillLibrary(); lib.seed_builtins()
-    root = tk.Tk(); root.title("小狗技能库 v1.2.0"); root.geometry("1180x680")
+    root = tk.Tk(); root.title("小狗技能库 v1.3.0"); root.geometry("1180x680")
     dark = {"on": False}
     themed = []  # 随深浅色切换的文本控件
 
@@ -185,6 +185,38 @@ def run_gui(lib=None, smoke=False):
             for c in out) or "未发现触发碰撞。")
     ttk.Button(g4, text="安全审计", command=audit).pack(side="left", padx=4)
     ttk.Button(g4, text="触发碰撞", command=collisions).pack(side="left", padx=4)
+    # v1.3 工程技能包/流水线/质量检查组
+    g5 = ttk.LabelFrame(root, text="工程技能包（自写中文模板）/ 组合流水线 / 质量检查")
+    g5.pack(fill="x", padx=8, pady=4)
+    topic = tk.StringVar(value="给小狗技能库加流水线")
+    ttk.Entry(g5, textvariable=topic, width=36).pack(side="left", padx=4, pady=4)
+    def eng_pack():
+        from .packs import ENGINEERING_TEMPLATES, install_engineering_pack
+        lines = [f"{t['name']}  {'已装' if lib.exists(t['name']) else '未装'}  {t['description']}"
+                 for t in ENGINEERING_TEMPLATES]
+        if messagebox.askyesno("工程技能包（自写，灵感见 RESEARCH）",
+                               "\n".join(lines) + "\n\n安装全部未装的工程技能？"):
+            out = install_engineering_pack(lib)
+            refresh()
+            messagebox.showinfo("工程技能包", f"已安装 {len(out['installed'])} 个，跳过已装 {len(out['skipped'])} 个")
+    def pipeline():
+        from .packs import build_pipeline
+        try:
+            show_text("流水线提示包 feature-flow（拷问→规格→计划→TDD→审查→验证→复盘）",
+                      build_pipeline(lib, "feature-flow", topic.get()))
+        except ValueError as e:
+            messagebox.showerror("流水线", str(e))
+    def quality():
+        from .packs import quality_report
+        out = quality_report(lib)
+        lines = [f"全库 {out['total']} 个技能，平均 {out['average']} 分（{out['note']}）", ""]
+        lines += [f"{r['score']:3d} [{r['grade']}] {r['name']}"
+                  + (f"  待改进:{'；'.join(r['issues'])}" if r['issues'] else "")
+                  for r in out["skills"]]
+        show_text("技能质量检查（最差在前）", "\n".join(lines))
+    ttk.Button(g5, text="装工程技能包", command=eng_pack).pack(side="left", padx=4)
+    ttk.Button(g5, text="生成流水线", command=pipeline).pack(side="left", padx=4)
+    ttk.Button(g5, text="质量检查", command=quality).pack(side="left", padx=4)
     q.trace_add("write", refresh); cat.trace_add("write", refresh)
     lst.bind("<<ListboxSelect>>", show)
     ttk.Label(root, textvariable=status).pack(fill="x", padx=8, pady=4)

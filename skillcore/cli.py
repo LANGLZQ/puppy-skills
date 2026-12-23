@@ -52,6 +52,17 @@ def main(argv=None):
     ev = sub.add_parser("eval", help="路由评测：JSON/JSONL 用例 expect/not_expect")
     ev.add_argument("file"); ev.add_argument("--json", action="store_true")
     ev.add_argument("--min-score", type=int, default=4)
+    pk = sub.add_parser("pack", help="工程技能包：list 列出 / install 安装（v1.3 自写中文模板）")
+    pk.add_argument("action", choices=["list", "install"])
+    pk.add_argument("--overwrite", action="store_true")
+    pl = sub.add_parser("pipeline", help="技能组合流水线：list / show 生成提示包（v1.3）")
+    pl.add_argument("action", choices=["list", "show"])
+    pl.add_argument("name", nargs="?", default="feature-flow")
+    pl.add_argument("--topic", default="")
+    pl.add_argument("--out", help="提示包写到该文件（默认打印）")
+    qu = sub.add_parser("quality", help="技能质量检查：触发词/描述/步骤完整性评分（v1.3）")
+    qu.add_argument("name", nargs="?", help="只查一个技能（默认全库）")
+    qu.add_argument("--json", action="store_true")
     sub.add_parser("version")
     a = p.parse_args(argv)
     lib = SkillLibrary()
@@ -59,7 +70,46 @@ def main(argv=None):
         if a.cmd in (None, "gui"):
             from .gui import run_gui
             return run_gui(lib, smoke=getattr(a, "smoke", False))
-        if a.cmd == "version": print(f"puppy-skills {__version__}")
+        if a.cmd == "pack":
+            from .packs import ENGINEERING_TEMPLATES, install_engineering_pack
+            if a.action == "list":
+                for t in ENGINEERING_TEMPLATES:
+                    print(f"{t['name']:20s} {'已装' if lib.exists(t['name']) else '未装'}  {t['description']}")
+            else:
+                out = install_engineering_pack(lib, overwrite=a.overwrite)
+                print("已安装工程技能：", ", ".join(out["installed"]) or "无",
+                      "；跳过已装：", ", ".join(out["skipped"]) or "无")
+        elif a.cmd == "pipeline":
+            from .packs import build_pipeline, list_pipelines
+            if a.action == "list":
+                for name, info in list_pipelines().items():
+                    print(f"{name:16s} {info['description']}  阶段:{'→'.join(info['stages'])}")
+            else:
+                text = build_pipeline(lib, a.name, a.topic)
+                if a.out:
+                    from pathlib import Path as _P
+                    _P(a.out).write_text(text, encoding="utf-8")
+                    print("流水线提示包已写入", a.out)
+                else:
+                    print(text)
+        elif a.cmd == "quality":
+            from .packs import quality_check, quality_report
+            lib.seed_builtins()
+            if a.name:
+                row = quality_check(lib.get(a.name))
+                print(json.dumps(row, ensure_ascii=False, indent=2) if a.json else
+                      f"{row['name']} {row['score']}分 [{row['grade']}]"
+                      + ("\n待改进：" + "；".join(row["issues"]) if row["issues"] else "，无待改进项"))
+            else:
+                out = quality_report(lib)
+                if a.json:
+                    print(json.dumps(out, ensure_ascii=False, indent=2))
+                else:
+                    print(f"全库 {out['total']} 个技能，平均 {out['average']} 分（{out['note']}）")
+                    for r in out["skills"]:
+                        print(f"{r['score']:3d} [{r['grade']}] {r['name']}"
+                              + (f"  待改进:{'；'.join(r['issues'])}" if r["issues"] else ""))
+        elif a.cmd == "version": print(f"puppy-skills {__version__}")
         elif a.cmd == "seed": print("已装内置技能：", ", ".join(lib.seed_builtins()) or "（库非空，跳过；补装新模板用 template-install）")
         elif a.cmd == "list":
             lib.seed_builtins()
